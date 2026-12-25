@@ -1,0 +1,462 @@
+# 指令。这里的设置在服务器重启时生效。
+command:
+  # 主指令，默认 gs。填写 1～32 位英文字母、数字、下划线或连字符，开头须为字母或数字。保留 shop 给现有插件。
+  main: gs
+  # 别名列表，默认 [gshop]。每个别名遵循主指令的命名规则。[] 表示关闭别名，已被占用的标签会保留给原指令。
+  aliases: [gshop]
+  # 是否在启动时记录主指令冲突，默认 true。支持 true 或 false。不影响带 globalshop: 前缀的指令。
+  check-conflicts: true
+
+# 经济。买入总额含手续费，手续费从卖家收入中扣除。
+economy:
+  # 是否接入 Vault，默认 true。支持 true 或 false。关闭后购买暂停，商品和待入账记录保留。
+  vault-enabled: true
+  # 金额前缀，默认 ¥。任意短文本，可留空。只改变界面显示。
+  currency-symbol: '¥'
+  # 单价上限，默认 1000000000.0。须为有限正数，价格还须符合 Vault 经济提供者报告的精度。
+  max-unit-price: 1000000000.0
+  # 整批上架、改价及单笔购买的总价上限，默认 1000000000000.0。须为有限正数。
+  max-total-price: 1000000000000.0
+  # 平台按成交总额扣除的手续费设置。
+  fee:
+    # 是否扣手续费，默认 false。支持 true 或 false。关闭时固定记为 0。
+    enabled: false
+    # 手续费百分比，默认 0.0。范围 0～100，例如 2.5 表示 2.5%。按经济精度向下舍入。
+    percent: 0.0
+
+# 数据库。修改连接或表前缀后重启服务器。每个 Paper 服务端使用独立的数据库文件或表前缀。
+database:
+  # SQLite 文件，默认 globalshop.db。相对路径以插件数据目录为起点，也可填写绝对路径。
+  sqlite-file: globalshop.db
+  # 表名前缀，默认为空。最多 30 位字母、数字或下划线，开头须为字母或下划线。改前缀会读写另一套表。
+  table-prefix: ''
+  # SQLite 等锁及 MySQL 连接超时，默认 5000 毫秒。范围 500～60000。MySQL 读写超时为其两倍。
+  connection-timeout-ms: 5000
+  # MySQL 8+ 连接。启用前创建数据库并授予用户所需的读写和建表权限。
+  mysql:
+    # 是否改用 MySQL，默认 false。支持 true 或 false。切换数据库不会复制原库数据。
+    enabled: false
+    # MySQL 主机或 IP，默认 127.0.0.1。填一个地址，IPv6 须用方括号。
+    host: 127.0.0.1
+    # MySQL 端口，默认 3306。范围 1～65535。
+    port: 3306
+    # 已存在的数据库名，默认 globalshop。1～64 位英文字母、数字或下划线。
+    database: globalshop
+    # 登录用户名，默认 globalshop。填写有权读写及创建插件表的用户。
+    username: globalshop
+    # 登录密码，默认为空。可使用 YAML 引号，避免特殊字符被当作配置语法。
+    password: ''
+    # TLS 模式，默认 PREFERRED。可选 DISABLED、PREFERRED、REQUIRED、VERIFY_CA、VERIFY_IDENTITY。跨机器连接宜使用 VERIFY_IDENTITY。
+    ssl-mode: PREFERRED
+
+# GUI 和聊天输入使用普通文本。空字符串或空列表可用于隐藏可选文案。
+gui:
+  # 每页商品数量，默认 45。范围 1～45，末行保留给翻页等操作。
+  page-size: 45
+  # 主页是否显示帮助按钮，默认 true。支持 true 或 false。/gs help 始终可用。
+  show-help-button: true
+  # 提示发出后等待聊天输入的秒数，默认 60。范围 5～600。超时后输入恢复为普通聊天。
+  input-timeout-seconds: 60
+  # 上架日期格式，默认 yyyy-MM-dd HH:mm:ss。使用 Java 日期格式和服务器时区，无效时使用默认格式。
+  date-format: 'yyyy-MM-dd HH:mm:ss'
+  # 各页面标题，建议使用简短文本以适应客户端宽度。
+  titles:
+    # 主页标题，默认 全球商店。任意短文本。
+    main: 全球商店
+    # 浏览页标题，默认 浏览全球商店。任意短文本。
+    browse: 浏览全球商店
+    # 个人页标题，默认 个人信息。任意短文本。
+    profile: 个人信息
+    # 关于页标题，默认 关于插件。任意短文本。
+    about: 关于插件
+    # 个人商品页标题，默认 已上架物品。任意短文本。
+    listings: 已上架物品
+    # 统计页标题，默认 交易统计。任意短文本。
+    stats: 交易统计
+    # 购买页标题，默认 购买商品。任意短文本。
+    purchase: 购买商品
+    # 管理商品页标题，默认 管理商品。任意短文本。
+    manage: 管理商品
+  # 界面按钮材质。每项填写可作为物品的 Paper Material 或 minecraft: 命名空间 ID，无效时使用该项默认值。
+  materials:
+    # 浏览，默认 COMPASS。填有效物品材质。
+    browse: COMPASS
+    # 上架，默认 EMERALD。填有效物品材质。
+    sell: EMERALD
+    # 个人信息，默认 PLAYER_HEAD。填有效物品材质。
+    profile: PLAYER_HEAD
+    # 关于，默认 BOOK。填有效物品材质。
+    about: BOOK
+    # 搜索，默认 SPYGLASS。填有效物品材质。
+    search: SPYGLASS
+    # 帮助，默认 WRITABLE_BOOK。填有效物品材质。
+    help: WRITABLE_BOOK
+    # 关闭，默认 BARRIER。填有效物品材质。
+    close: BARRIER
+    # 已上架物品，默认 CHEST。填有效物品材质。
+    listings: CHEST
+    # 统计，默认 PAPER。填有效物品材质。
+    stats: PAPER
+    # 返回，默认 ARROW。填有效物品材质。
+    back: ARROW
+    # 空列表，默认 BARRIER。填有效物品材质。
+    empty: BARRIER
+    # 上一页，默认 ARROW。填有效物品材质。
+    previous: ARROW
+    # 下一页，默认 ARROW。填有效物品材质。
+    next: ARROW
+    # 页码，默认 PAPER。填有效物品材质。
+    page: PAPER
+    # 刷新，默认 CLOCK。填有效物品材质。
+    refresh: CLOCK
+    # 清除搜索，默认 MILK_BUCKET。填有效物品材质。
+    clear-search: MILK_BUCKET
+    # 全部购买，默认 CHEST。填有效物品材质。
+    buy-all: CHEST
+    # 购买一件，默认 GOLD_NUGGET。填有效物品材质。
+    buy-one: GOLD_NUGGET
+    # 自定义购买，默认 WRITABLE_BOOK。填有效物品材质。
+    buy-custom: WRITABLE_BOOK
+    # 更改单价，默认 NAME_TAG。填有效物品材质。
+    edit-price: NAME_TAG
+    # 下架，默认 HOPPER。填有效物品材质。
+    delist: HOPPER
+  # 按钮名。每项默认显示下方文字，支持普通文本和示例中的占位符。
+  labels:
+    # 浏览按钮，默认 浏览商店。任意短文本。
+    browse: 浏览商店
+    # 上架按钮，默认 上架物品。任意短文本。
+    sell: 上架物品
+    # 个人信息按钮，默认 个人信息。任意短文本。
+    profile: 个人信息
+    # 关于入口，默认 关于插件。任意短文本。
+    about: 关于插件
+    # 搜索按钮，默认 搜索物品。任意短文本。
+    search: 搜索物品
+    # 帮助按钮，默认 帮助。任意短文本。
+    help: 帮助
+    # 关闭按钮，默认 关闭。任意短文本。
+    close: 关闭
+    # 已上架物品按钮，默认 已上架物品。任意短文本。
+    listings: 已上架物品
+    # 统计按钮，默认 交易统计。任意短文本。
+    stats: 交易统计
+    # 返回按钮，默认 返回。任意短文本。
+    back: 返回
+    # 空列表文案，默认 暂无商品。任意短文本。
+    empty: 暂无商品
+    # 上一页按钮，默认 上一页。任意短文本。
+    previous: 上一页
+    # 下一页按钮，默认 下一页。任意短文本。
+    next: 下一页
+    # 页码，默认 第 {page} / {pages} 页。保留两个占位符可显示动态页码。
+    page: '第 {page} / {pages} 页'
+    # 刷新按钮，默认 刷新。任意短文本。
+    refresh: 刷新
+    # 清除搜索按钮，默认 清除搜索。任意短文本。
+    clear-search: 清除搜索
+    # 全部购买按钮，默认 全部购买。可使用 {quantity} 和 {price}。
+    buy-all: 全部购买
+    # 购买一件按钮，默认 购买 1 个。可使用 {price}。
+    buy-one: 购买 1 个
+    # 自定义购买按钮，默认 自定义数量。任意短文本。
+    buy-custom: 自定义数量
+    # 改价按钮，默认 更改单价。任意短文本。
+    edit-price: 更改单价
+    # 下架按钮，默认 下架并取回。任意短文本。
+    delist: 下架并取回
+  # 按钮提示，每项默认使用下方列表。每元素一行，[] 表示隐藏对应说明。
+  button-lore:
+    # 浏览说明，默认提示查看全服商品。可填任意普通文本行。
+    browse: ['查看全服玩家正在出售的物品']
+    # 上架说明，默认描述主手整组与单价。可填任意普通文本行。
+    sell: ['手持物品上架，按件设置单价']
+    # 个人信息说明，默认描述管理与统计。可填任意普通文本行。
+    profile: ['管理自己的商品并查看交易统计']
+    # 关于入口说明，默认提示查看作者和版本。可填任意普通文本行。
+    about: ['查看作者和版本']
+    # 搜索说明，默认提示从聊天输入。可填任意普通文本行。
+    search: ['在聊天栏输入搜索关键词']
+    # 帮助说明，默认提示查看指令。可填任意普通文本行。
+    help: ['在聊天栏查看指令说明']
+    # 个人商品说明，默认提示可改价与取回。可填任意普通文本行。
+    listings: ['更改单价或取回尚未售出的物品']
+    # 统计说明，默认提示成交数量和金额。可填任意普通文本行。
+    stats: ['查看成交数量和金额']
+    # 页码说明，默认空。可使用 {query}、{page}、{pages}。
+    page: []
+    # 全部购买说明，默认显示数量和总价。可使用 {quantity} 与 {price}。
+    buy-all: ['购买 {quantity} 个，共 {price}']
+    # 购买一件说明，默认显示价格。可使用 {price}。
+    buy-one: ['支付 {price}']
+    # 自定义购买说明，默认提示从聊天输入。可填任意普通文本行。
+    buy-custom: ['在聊天栏输入购买数量']
+    # 改价说明，默认提示从聊天输入。可填任意普通文本行。
+    edit-price: ['在聊天栏输入新的每件价格']
+    # 下架说明，默认提示完整返还。可填任意普通文本行。
+    delist: ['将全部剩余物品返还到背包']
+  # 商品附加提示，默认显示以下五行。可用 {seller}、{time}、{unit}、{quantity}、{total}，保留原物品的 Lore。
+  listing-lines:
+    - '卖家：{seller}'
+    - '上架时间：{time}'
+    - '单价：{unit}'
+    - '剩余 {quantity} 个'
+    - '全部购买：{total}'
+  # 超出物品堆叠组件的批次提示，默认显示整批数量。可用 {quantity}。
+  overstack-line: '超堆叠批次，共 {quantity} 个'
+  # 统计提示，默认显示下方六行。可用 {bought}、{sold}、{spent}、{sold-total}、{earned}、{personal}。净收入已扣除手续费。
+  stats-lines:
+    - '累计购买数量：{bought}'
+    - '累计售出数量：{sold}'
+    - '累计买入总额：{spent}'
+    - '累计卖出总额：{sold-total}'
+    - '累计卖出净收入：{earned}'
+    - '个人交易总额：{personal}'
+  # 全服统计提示，默认显示全服成交金额。可用 {platform}，只在启用全服统计时显示。
+  platform-line: '全服交易总额：{platform}'
+
+# 上架设置。已有商品在关闭上架后仍可购买、改价和下架。
+listing:
+  # 是否允许新增上架，默认 true。支持 true 或 false。
+  enabled: true
+  # 单次上架的数量上限，默认 9999。范围 1～1000000，还须满足超堆叠设置。实际数量超限时整批拒绝。
+  max-quantity: 9999
+  # 材质黑名单，默认 []。按 Material 名称或 minecraft: ID 匹配。与堆叠数量无关。
+  blacklist: []
+  # 两次上架的冷却秒数，默认 0。范围 0～86400。globalshop.bypass 可跳过，重启后重新计时。
+  cooldown-seconds: 0
+
+# 搜索范围按「任一勾选字段命中」处理，关键词支持包含匹配。
+search:
+  # 是否启用搜索，默认 true。支持 true 或 false。
+  enabled: true
+  # 关键词最长字符数，默认 64。范围 1～256。留空会显示全部商品。
+  max-length: 64
+  # 每个字段都可独立开启，默认四项全开。
+  fields:
+    # 匹配自定义物品名和显示名，默认 true。支持 true 或 false。
+    name: true
+    # 匹配物品材质名及命名空间 ID，默认 true。支持 true 或 false。
+    material: true
+    # 匹配原物品 Lore，默认 true。支持 true 或 false。
+    lore: true
+    # 匹配上架时的卖家名，默认 true。支持 true 或 false。
+    seller: true
+
+# 购买设置。价格、数量、钱包和背包会在服务端确认。
+purchase:
+  # 是否提供全部购买，默认 true。支持 true 或 false，仍受单次购买上限约束。
+  allow-all: true
+  # 是否提供聊天自定义数量，默认 true。支持 true 或 false。
+  allow-custom: true
+  # 单次购买数量上限，默认 9999。范围 1～1000000。
+  max-quantity: 9999
+  # 背包不足时是否显示可容纳数量，默认 true。支持 true 或 false，同样用于下架。
+  detailed-inventory-error: true
+
+# 超堆叠交付。原样保存物品组件，数量单独用整数记录。
+overstack:
+  # 是否允许超堆叠上架，默认 true。支持 true 或 false。关闭后按物品与背包当前上限校验新上架。
+  allow-overstack: true
+  # 单次上架的超堆叠数量上限，默认 9999。范围 1～1000000。这个值不改变单槽容量。
+  max-stack-amount: 9999
+  # 交付时的单槽容量覆盖，默认 0 表示取物品组件上限与背包上限中较小者。1～1000000 仅用于已支持该容量的服务器。
+  delivery-stack-limit: 0
+  # 是否允许分槽交付，默认 true。支持 true 或 false。关闭后须有一个可完整容纳的槽位。
+  split-delivery: true
+  # 是否在交付失败时回滚，默认 true。为保护原子性，false 会被纠正为启用，禁止部分交付。
+  rollback-on-delivery-failure: true
+
+# 待入账。每笔欠款都会持久化，可按状态安全补发。
+pending-payout:
+  # 是否启用待入账的自动补发功能，默认 true。支持 true 或 false。关闭后仍保留欠款，可由管理员处理。
+  enabled: true
+  # 是否在收款玩家上线时补发，默认 true。支持 true 或 false。需同时启用此节的 enabled。
+  pay-on-join: true
+  # 上线后开始补发的延迟，默认 20 tick。范围 1～1200。给经济插件留出创建账户的时间。
+  join-delay-ticks: 20
+  # 是否向在线玩家显示收款及待入账提示，默认 true。支持 true 或 false。退款异常仍会提示。
+  notify: true
+
+# 统计由交易流水聚合，重启后自动读取。
+statistics:
+  # 是否在个人统计页显示全服交易额，默认 true。支持 true 或 false。
+  show-platform: true
+  # 统计刷新方式，默认 0 表示每次打开时查询。范围 0～3600 秒，正数表示该玩家的页面缓存秒数。
+  cache-seconds: 0
+
+# 关于页面展示文本，支持自行修改。元数据中的插件版本独立于本节配置。
+about:
+  # 插件显示名，默认 GlobalShop。空字符串时读取插件元数据的名称。
+  name: GlobalShop
+  # 作者，默认 zhangyuhexht。任意普通文本，显示在 credits 的 {author} 位置。
+  author: zhangyuhexht
+  # AI 助手，默认 GPT6.2Sol。任意普通文本，显示在 credits 的 {assistant} 位置。
+  ai-assistant: GPT6.2Sol
+  # 作者及助手说明，默认显示以下两行。可用 {author} 和 {assistant}。
+  credits: ['作者：{author}', 'AI 助手：{assistant}']
+  # 版本显示方式，默认 metadata。metadata 读取插件元数据，custom 显示自定义文本，hidden 隐藏版本行。
+  version-mode: metadata
+  # 自定义版本文本，默认为空。仅 version-mode 为 custom 时使用。
+  custom-version: ''
+  # 版本行格式，默认 插件版本：v{version}。可用 {version}。
+  version-line: '插件版本：v{version}'
+  # 服务器显示名，默认为空。留空时不显示服务器行。
+  server-name: ''
+  # 服务器名格式，默认 服务器：{server}。可用 {server}。
+  server-line: '服务器：{server}'
+  # 附加说明，默认描述全服交易。字符串列表，每项一行，[] 隐藏。
+  description: ['全服玩家物品交易']
+
+# 玩家提示与管理员输出。每个字符串默认取下方中文，空字符串会隐藏该提示。
+messages:
+  # 无权限提示。普通文本。
+  no-permission: '你没有使用此功能的权限。'
+  # 控制台执行玩家指令。普通文本。
+  players-only: '请在游戏中执行此指令。'
+  # 数据库初始化中。普通文本。
+  starting: '全球商店正在启动，请稍后再试。'
+  # 玩家或商品已有进行中的交易。普通文本。
+  shop-busy: '商品或玩家交易正在处理中，请稍后重试。'
+  # 玩家离线或死亡。普通文本。
+  player-unavailable: '玩家当前无法完成交易。'
+  # 没有 Vault 经济提供者或余额查询出错。普通文本。
+  economy-unavailable: '服务器经济暂不可用，请稍后再试。'
+  # 数据库查询失败。普通文本。
+  database-error: '商店数据暂时无法访问，请稍后再试。'
+  # 有持久化交易正在等待数据库恢复。普通文本。
+  database-retry: '数据库暂不可用，商店会继续处理这笔交易。'
+  # 上架已关闭。普通文本。
+  listing-disabled: '服务器已关闭新商品上架。'
+  # 上架时主手为空。普通文本。
+  empty-hand: '请手持要上架的物品。'
+  # 物品黑名单命中。普通文本。
+  blacklisted: '服务器禁止上架这类物品。'
+  # 主手物品或槽位改变。普通文本。
+  hand-changed: '主手物品已变化，请重新发起上架。'
+  # 批次超过一般上架上限。普通文本。
+  listing-limit: '物品数量超过单次上架上限。'
+  # 批次超过超堆叠上限。普通文本。
+  overstack-limit: '物品数量超过超堆叠上架上限。'
+  # 当前关闭超堆叠上架。普通文本。
+  overstack-disabled: '服务器已关闭超堆叠上架。'
+  # 上架冷却剩余时间。可用 {seconds}。
+  cooldown: '请等待 {seconds} 秒再上架。'
+  # 冷却详细提示之后的附加消息，默认空。可填普通文本。
+  cooldown-shown: ''
+  # 上架输入提示。可用 {quantity}，可输入 can 或 cancel 取消，忽略大小写。
+  enter-unit-price: '准备上架主手的 {quantity} 个物品。请输入每件单价，输入 can 或 cancel 取消。'
+  # 改价输入提示。普通文本，提示可输入 can 或 cancel 取消。
+  enter-new-price: '请输入新的每件单价，输入 can 或 cancel 取消。'
+  # 搜索输入提示。普通文本，提示可输入 can 或 cancel 取消。
+  enter-search: '请输入搜索关键词，输入 can 或 cancel 取消。'
+  # 自定义数量输入提示。可用 {quantity}，提示可输入 can 或 cancel 取消。
+  enter-quantity: '请输入 1 至 {quantity} 之间的整数，输入 can 或 cancel 取消。'
+  # 主动取消输入。普通文本。
+  input-cancelled: '已取消。'
+  # 等待输入超时。普通文本。
+  input-timeout: '输入已超时，请重新操作。'
+  # 非法单价或超出单价上限。普通文本。
+  invalid-price: '请输入大于 0 且未超过单价上限的有限数字。'
+  # 单价精度超出 Vault 经济系统允许范围。普通文本。
+  price-precision: '单价的小数位超过服务器经济允许的精度。'
+  # 总价无效或超限。普通文本。
+  total-limit: '总价超过服务器允许的范围。'
+  # 数量为非整数、非正数或超过单笔购买上限。普通文本。
+  invalid-quantity: '请输入大于 0 且未超过单次购买上限的整数。'
+  # 其他买家已购买部分商品。普通文本。
+  quantity-changed: '商品剩余数量已改变，请刷新后重试。'
+  # 卖家已经修改价格。普通文本。
+  price-changed: '商品单价已改变，请刷新后确认。'
+  # 商品已售完、下架或不存在。普通文本。
+  item-gone: '该商品已售完或下架。'
+  # 管理他人商品失败。普通文本。
+  not-owner: '只有卖家可以管理这个商品。'
+  # 阻止购买自己的商品。普通文本。
+  own-listing: '你不能购买自己的商品。'
+  # 所选购买模式被禁用。普通文本。
+  purchase-disabled: '服务器已关闭这种购买方式。'
+  # 搜索被禁用。普通文本。
+  search-disabled: '服务器已关闭商品搜索。'
+  # 关键词过长。普通文本。
+  search-length: '关键词太长，请缩短后重试。'
+  # 物品无法完整序列化或读取。普通文本。
+  item-data: '无法完整读取物品数据，操作已停止。'
+  # 钱包余额不够。普通文本。
+  insufficient-funds: '余额不足，购买失败。'
+  # Vault 明确拒绝扣款。普通文本。
+  withdraw-failed: '经济系统拒绝扣款，购买失败。'
+  # 不提供详情时的空间不足提示。普通文本。
+  inventory-full: '背包空间不足，无法完整交付。'
+  # 详细空间不足提示。可用 {quantity} 和 {capacity}。
+  inventory-detail: '背包无法容纳全部 {quantity} 个物品，按当前规则最多可放入 {capacity} 个。'
+  # 显示容量详情之后的附加消息，默认空。可填普通文本。
+  inventory-detail-shown: ''
+  # 应用背包变更时库存状态改变。普通文本。
+  inventory-changed: '背包状态发生变化，交易已取消。'
+  # 交易提交失败且已撤销背包变更。普通文本。
+  transaction-rolled-back: '交易未能提交，背包变更已撤销。已确认的扣款会退款。'
+  # 成功上架。可用 {quantity} 和 {price}。
+  listed: '已上架 {quantity} 个物品，单价 {price}。'
+  # 成功购买。可用 {quantity} 和 {price}。
+  purchased: '购买成功，收到 {quantity} 个物品，共支付 {price}。'
+  # 成功下架。可用 {quantity}。
+  delisted: '商品已下架，返还 {quantity} 个物品。'
+  # 成功改价。可用 {price}。
+  price-updated: '单价已更新为 {price}。'
+  # 上线时发现未交付的旧操作并撤销。普通文本。
+  operation-recovered: '之前中断的操作已撤销。若已扣款，商店会安排退款。'
+  # 外部操作的结果无法自动确认。可用 {id}，便于管理员查账。
+  operation-review: '操作 {id} 的结果需要核对，请联系管理员。'
+  # 卖家成功收款。可用 {amount}。
+  payout-paid: '商店已向你支付 {amount}。'
+  # 买家成功收到退款。可用 {amount}。
+  refund-paid: '商店已向你退回 {amount}。'
+  # 钱款待入账。可用 {amount} 和 {id}。
+  payout-pending: '{amount} 已登记为待入账，记录号 {id}。'
+  # 玩家指令帮助，默认以下文本列表。可用 {command}，每项一行。
+  help:
+    - '/{command}  打开全球商店'
+    - '/{command} browse  浏览商品'
+    - '/{command} sell  上架主手物品'
+    - '/{command} me  查看个人信息'
+    - '/{command} help  显示帮助'
+  # 管理指令帮助，默认以下文本列表。可用 {command}，每项一行。
+  admin-help:
+    - '/{command} admin reload|stats|status'
+    - '/{command} admin debit <记录号> charged|uncharged'
+    - '/{command} admin inventory <记录号> applied|restored'
+    - '/{command} admin payout <记录号> attempt|retry|paid'
+  # 管理统计。可用 {listings}、{transactions}、{turnover}、{fees}、{pending}。
+  admin-stats: '在售 {listings} 批，成交 {transactions} 笔，成交额 {turnover}，手续费 {fees}，待入账 {pending} 笔。'
+  # 管理状态页标题。普通文本。
+  admin-status: '最近未结束的交易与待入账记录（各最多 10 条）'
+  # 管理状态中的交易行。可用 {id}、{kind}、{state}、{player}、{amount}、{detail}。
+  admin-operation: '{id} {kind} {state} 玩家 {player} 金额 {amount} {detail}'
+  # 管理状态中的入账行。可用 {id}、{kind}、{state}、{player}、{amount}、{detail}。
+  admin-payout: '{id} {kind} {state} 收款人 {player} 金额 {amount} {detail}'
+  # 输入记录号无效。普通文本。
+  invalid-id: '请输入完整的记录 UUID。'
+  # 记录当前状态不适用所选核对动作。普通文本。
+  review-invalid: '记录不存在，或当前状态不适用这个操作。'
+  # 管理员完成核对。可用 {id}。
+  review-done: '已处理核对记录 {id}。'
+  # 管理员请求尝试入账。可用 {id}。
+  payout-attempt: '已请求处理待入账记录 {id}。'
+  # 重载成功。普通文本，说明需要重启的选项。
+  reloaded: '全球商店配置已重载。指令和数据库设置在重启后生效。'
+
+# 常规审计日志开关，支持 true 或 false。严重错误和需人工核对的记录始终记录。
+logging:
+  # 是否记录上架，默认 true。包括记录号、玩家 UUID、商品 UUID 和数量。
+  list: true
+  # 是否记录购买，默认 true。包括数量、总价、手续费及卖家净收入。
+  purchase: true
+  # 是否记录下架，默认 true。包括返还数量和玩家 UUID。
+  delist: true
+  # 是否记录改价，默认 true。包括新价格和商品 UUID。
+  reprice: true
+  # 是否记录离线存款、上线补发及退款，默认 true。包括入账尝试结果。
+  payout: true
+  # 是否记录未完成交易及回滚，默认 true。包括回滚原因。
+  rollback: true

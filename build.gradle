@@ -1,0 +1,73 @@
+plugins {
+    id 'java'
+}
+
+group = 'io.github.zhangyuhexht'
+version = '1.0.3'
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+        }
+        filter { includeGroup 'io.papermc.paper' }
+    }
+    exclusiveContent {
+        forRepository {
+            maven { url = 'https://jitpack.io' }
+        }
+        filter { includeGroup 'com.github.MilkBowl' }
+    }
+    if (!providers.gradleProperty('officialRepos').isPresent()) {
+        maven { url = 'https://maven.aliyun.com/repository/central' }
+        maven { url = 'https://repo.huaweicloud.com/repository/maven/' }
+    }
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+configurations {
+    jdbc
+    implementation.extendsFrom(jdbc)
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    compileOnly('com.github.MilkBowl:VaultAPI:1.7') { transitive = false }
+    jdbc('org.xerial:sqlite-jdbc:3.51.1.0') { exclude group: 'org.slf4j' }
+    compileOnly 'com.mysql:mysql-connector-j:9.5.0'
+
+    testImplementation 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    testImplementation platform('org.junit:junit-bom:5.13.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+def pluginVersion = version.toString()
+
+processResources {
+    filteringCharset = 'UTF-8'
+    inputs.property('version', pluginVersion)
+    filesMatching('plugin.yml') { expand(version: pluginVersion) }
+}
+
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from { configurations.jdbc.collect { zipTree(it) } }
+    exclude 'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA', 'module-info.class'
+    exclude 'META-INF/versions/*/module-info.class', 'META-INF/services/java.sql.Driver'
+    manifest.attributes('Multi-Release': 'true')
+}
+
+test {
+    useJUnitPlatform()
+}

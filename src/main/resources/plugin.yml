@@ -1,0 +1,22 @@
+name: GlobalShop
+version: '${version}'
+main: io.github.zhangyuhexht.globalshop.GlobalShop
+api-version: '1.21.11'
+author: zhangyuhexht
+description: 全球玩家交易商店
+softdepend: [Vault]
+libraries:
+  - com.mysql:mysql-connector-j:9.5.0
+permissions:
+  globalshop.use:
+    description: 使用全球商店
+    default: true
+  globalshop.sell:
+    description: 上架和管理自己的商品
+    default: true
+  globalshop.admin:
+    description: 管理全球商店和核对异常交易
+    default: op
+  globalshop.bypass:
+    description: 跳过上架冷却时间
+    default: op
